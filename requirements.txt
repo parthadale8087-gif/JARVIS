@@ -1,0 +1,42 @@
+# JARVIS - Personal AI Desktop Assistant for macOS
+# Requirements for Apple Silicon (M4) compatibility
+
+# Core
+PySide6>=6.6.0
+PyYAML>=6.0
+psutil>=5.9.0
+
+# Audio
+sounddevice>=0.4.6
+numpy>=1.24.0
+
+# Wake Word Detection (choose one)
+# pvporcupine>=3.0.0  # Requires Picovoice access key
+# openwakeword>=0.5.0  # Open source alternative
+SpeechRecognition>=3.10.0  # Fallback
+
+# Speech Recognition
+faster-whisper>=1.0.0
+torch>=2.1.0
+torchaudio>=2.1.0
+
+# Speech Synthesis - pyttsx3 as primary (compatible), kokoro as optional
+pyttsx3>=2.90
+# kokoro>=0.3.0  # Optional: requires Python 3.12 or lower, uncomment if on compatible Python
+
+# LLM Providers
+ollama>=0.2.0
+openai>=1.0.0
+anthropic>=0.8.0
+
+# Browser Automation
+aiohttp>=3.9.0
+websocket-client>=1.7.0
+
+# Computer Vision (optional)
+# opencv-python>=4.8.0
+
+# Utilities
+python-dotenv>=1.0.0
+requests>=2.31.0
+tqdm>=4.66.0

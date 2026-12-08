@@ -1,0 +1,102 @@
+# JARVIS Configuration
+# All user-configurable settings
+
+assistant:
+  name: "JARVIS"
+  wake_phrases:
+    - "hey jarvis"
+    - "hello jarvis"
+  followup_timeout: 15  # seconds
+  response_language: "en"
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 1024
+  vad_threshold: 0.5
+  silence_duration: 1.5  # seconds of silence to end utterance
+  wake_word_sensitivity: 0.7
+  input_device: null  # null = default
+  output_device: null  # null = default
+  echo_cancellation: true
+  noise_suppression: true
+
+speech_recognition:
+  engine: "whisper"  # whisper, vosk, speech_recognition
+  model_size: "base"  # tiny, base, small, medium, large
+  language: "en"
+  compute_type: "float16"  # float16, int8, float32
+  device: "auto"  # auto, cpu, mps, cuda
+
+speech_synthesis:
+  engine: "kokoro"  # kokoro, pyttsx3, say, elevenlabs
+  voice: "af_heart"  # Kokoro voice name
+  speed: 1.0
+  volume: 0.9
+
+llm:
+  provider: "ollama"  # ollama, openai, anthropic, local
+  model: "llama3.2:3b"
+  base_url: "http://localhost:11434"
+  temperature: 0.3
+  max_tokens: 2048
+  timeout: 30
+  use_for_simple_commands: false
+  api_key: ""  # Set via environment variable JARVIS_LLM_API_KEY or here
+
+browser:
+  default: "brave"
+  brave_profile: "Default"
+  automation_port: 9222
+  headless: false
+
+music:
+  preferred_service: "youtube_music"  # youtube_music, youtube, spotify
+  search_limit: 10
+  fuzzy_match_threshold: 0.75
+  auto_play_first_result: false
+  confirm_ambiguous: true
+
+mac_control:
+  require_confirmation_for:
+    - "delete"
+    - "move_to_trash"
+    - "system_shutdown"
+    - "system_restart"
+  accessibility_check_interval: 5
+
+memory:
+  database_path: "~/Library/Application Support/JARVIS/memory.db"
+  max_conversation_history: 100
+  max_long_term_memories: 1000
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+
+ui:
+  theme: "ironman"  # ironman, dark, light
+  accent_color: "cyan"  # cyan, amber, green, blue
+  orb_style: "reactive"  # reactive, pulsing, static
+  animations_enabled: true
+  window_opacity: 0.95
+  corner_radius: 16
+  font_family: "SF Pro Display, -apple-system, BlinkMacSystemFont, sans-serif"
+  font_size: 14
+  sidebar_width: 280
+  right_panel_width: 320
+
+security:
+  keychain_service: "JARVIS"
+  encrypt_memory: true
+  log_commands: true
+  log_level: "INFO"
+
+permissions:
+  microphone: true
+  accessibility: true
+  screen_recording: true
+  automation: true
+  full_disk_access: false
+
+hotkeys:
+  toggle_window: "cmd+shift+j"
+  push_to_talk: "cmd+shift+space"
+  cancel_command: "escape"
